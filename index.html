@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern Weaver — InnovArt 2027</title>
+<style>body{font-family:system-ui;margin:0;background:#111;color:#f5efe6}main{max-width:900px;margin:0 auto;padding:24px}canvas{width:100%;background:#1a1512;border:1px solid #444;border-radius:12px}button,input{padding:10px 14px;border-radius:8px}button{background:#c9a86a;border:0;cursor:pointer;font-weight:700}</style></head>
+<body><main><h1>Pattern Weaver</h1><p>An interactive art + technology piece by Cong Yue (Central Minzu University). It re-imagines traditional Chinese geometric motifs as generative art: move the sliders, press Regenerate, and a unique woven pattern emerges — no two outputs are the same. It teaches pattern symmetry (rotation, reflection, repetition) through play.</p>
+<label>Complexity <input id="n" type="range" min="4" max="16" value="9"></label>
+<label>Hue <input id="h" type="range" min="0" max="360" value="38"></label>
+<button id="go">Regenerate</button> <button id="save">Download PNG</button>
+<p></p><canvas id="c" width="900" height="560"></canvas>
+<p>Built with vanilla JavaScript Canvas. AI disclosure: layout and code assisted by AI, concept, motif selection and curation by the author.</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){const n=+document.getElementById('n').value,h=+document.getElementById('h').value;x.fillStyle='#1a1512';x.fillRect(0,0,900,560);const s=900/n;for(let i=0;i<n;i++)for(let j=0;j<6;j++){x.save();x.translate(i*s+s/2,j*s+s/2);x.rotate((i+j)%4*Math.PI/2);x.strokeStyle=`hsl(${(h+i*12+j*7)%360} 70% 65%)`;x.lineWidth=2;x.beginPath();x.arc(0,0,s*.32,0,Math.PI*1.5);x.stroke();x.beginPath();x.moveTo(-s*.3,0);x.lineTo(0,-s*.3);x.lineTo(s*.3,0);x.stroke();x.restore()}}
+document.getElementById('go').onclick=draw;document.getElementById('n').oninput=draw;document.getElementById('h').oninput=draw;
+document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.download='pattern-weaver.png';a.href=c.toDataURL();a.click()};draw();
+</script></main></body></html>
